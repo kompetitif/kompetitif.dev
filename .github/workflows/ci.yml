@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: build
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository_owner == 'kompetitif'
+    runs-on: ubuntu-24.04
+    permissions: {}
+    concurrency: deploy
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: build
+
+      - name: Install SSH key
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.PRIVATE_KEY }}
+          known_hosts: ${{ secrets.KNOWN_HOSTS }}
+
+      - name: Rsync
+        env:
+          HOST: ${{ secrets.HOST }}
+        run: rsync -avzh build/ "root@${HOST}:/var/www/html/kompetitif.dev" --delete

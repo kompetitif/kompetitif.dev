@@ -1,0 +1,177 @@
+.hero {
+  display: grid;
+  margin: 12px 12px 0;
+  border-radius: var(--site-radius);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3rem;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.25rem, 3.5vw, 3.5rem);
+  border: 1px solid var(--site-border);
+  background: var(--site-paper);
+}
+
+.heroTitle {
+  /* Offsets the space on the left of the letters, to align with the text below. */
+  margin: 0 0 0 -0.03em;
+  font-family: 'JetBrains Mono Variable', var(--ifm-font-family-monospace);
+  font-size: clamp(1.9rem, 3.7vw, 3.8rem);
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  word-spacing: -0.15em;
+  text-wrap: balance;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.heroIllustration {
+  max-width: 46rem;
+  justify-self: end;
+}
+
+@media (max-width: 996px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroIllustration {
+    justify-self: center;
+  }
+}
+
+.section {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.sectionTitle {
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  word-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--site-radius);
+  transition: border-color 0.2s ease;
+}
+
+.tool:is(:hover, :focus-within) {
+  border-color: var(--site-border);
+}
+
+.cover {
+  border-bottom: 1px solid;
+  border-color: inherit;
+  background: var(--site-paper);
+}
+
+.toolContent {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.toolName {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 1.6rem;
+}
+
+.toolName a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole card clickable. */
+.toolName a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.toolName::after {
+  opacity: 0;
+  content: '→';
+  transform: translateX(-6px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tool:is(:hover, :focus-within) .toolName::after {
+  opacity: 1;
+  transform: none;
+}
+
+.logo {
+  width: auto;
+  height: 2.5rem;
+}
+
+.description {
+  margin-bottom: 0;
+}
+
+.trustedBy {
+  padding-top: 0;
+}
+
+.trustedBy h2 {
+  margin-bottom: 1.5rem;
+}
+
+.users {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  list-style: none;
+}
+
+.users li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.5rem;
+  align-items: baseline;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.userName {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.userName a {
+  color: inherit;
+}
+
+.userDescription {
+  color: var(--site-muted);
+}
+
+@media (max-width: 768px) {
+  .tools,
+  .users li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
